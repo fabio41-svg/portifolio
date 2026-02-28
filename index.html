@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body{
+    font-family:'Orbitron',sans-serif;
+    background:#0f0f0f;
+    color:#e0e0e0;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(15,15,15,0.95);
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    border-bottom:1px solid #222;
+}
+
+nav a{
+    color:#c0c0c0;
+    text-decoration:none;
+    margin-left:25px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#0f0;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding-top:80px;
+}
+
+.hero button{
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    background:#0f0;
+    color:#000;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* SECTIONS */
+section{
+    padding:120px 20px;
+}
+
+/* SOBRE */
+#sobre{
+    text-align:center;
+}
+
+#sobre p{
+    max-width:700px;
+    margin:20px auto;
+    line-height:1.6;
+}
+
+/* PROJETOS */
+#projetos{
+    background:#111;
+    text-align:center;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    max-width:1100px;
+    margin:0 auto;
+}
+
+.project-card{
+    background:#1a1a1a;
+    border-radius:10px;
+    overflow:hidden;
+    cursor:pointer;
+    position:relative;
+    transition:box-shadow 0.3s ease;
+}
+
+.project-card:hover{
+    box-shadow:0 0 20px rgba(0,255,0,0.2);
+}
+
+.project-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+}
+
+.project-content{
+    padding:20px;
+}
+
+.short-description{
+    opacity:1;
+    transition:opacity 0.3s ease;
+}
+
+.full-description{
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity 0.35s ease, transform 0.35s ease;
+    display:none;
+    line-height:1.6;
+}
+
+.project-card.active .short-description{
+    opacity:0;
+}
+
+.project-card.active .full-description{
+    display:block;
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* BOTÃO VOLTAR */
+.back-btn{
+    position:absolute;
+    top:20px;
+    right:25px;
+    background:#0f0;
+    color:#000;
+    padding:8px 15px;
+    border-radius:20px;
+    font-size:14px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.3s ease;
+}
+
+/* CONTATO */
+#contato{
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Frzaadas Design</h2>
+    <div>
+        <a href="#hero">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+    </div>
+</nav>
+
+<section class="hero" id="hero">
+    <h1>Designer Criativo</h1>
+    <p>Thumbnails estratégicas e impactantes</p>
+    <button id="btnProjetos">Ver Projetos</button>
+</section>
+
+<section id="sobre">
+    <h2>Sobre o Criador</h2>
+    <p>
+Sou designer focado em criar artes promocionais e thumbnails de alto impacto visual.
+Uno estratégia, psicologia visual e estética moderna para gerar mais cliques e retenção.
+    </p>
+</section>
+
+<section id="projetos">
+    <h2 style="margin-bottom:40px;">Projetos</h2>
+
+    <div class="project-grid">
+
+        <!-- PROJETO 1 -->
+        <div class="project-card">
+            <div class="back-btn">Voltar</div>
+            <img src="img/1769784478033.png" alt="">
+            <div class="project-content">
+                <h3>Projeto 1</h3>
+                <p class="short-description">Descrição</p>
+                <div class="full-description">
+Arte promocional inspirada no universo da Segunda Guerra Mundial, desenvolvida com foco em impacto visual e narrativa intensa.
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJETO 2 -->
+        <div class="project-card">
+            <div class="back-btn">Voltar</div>
+            <img src="img/1771582508303.png" alt="">
+            <div class="project-content">
+                <h3>Projeto 2</h3>
+                <p class="short-description">Descrição</p>
+                <div class="full-description">
+Thumbnail estratégica para conteúdo mobile criada para maximizar CTR e retenção.
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJETO 3 -->
+        <div class="project-card">
+            <div class="back-btn">Voltar</div>
+            <img src="img/projeto3.jpg">
+            <div class="project-content">
+                <h3>Projeto 3</h3>
+                <p class="short-description">Descrição</p>
+                <div class="full-description">
+Projeto focado em branding visual para redes sociais com identidade marcante.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="contato">
+    <h2>Contato</h2>
+    <p>Email: fabiojesusdorusario014@gmail.com</p>
+    <p>Instagram: @Realmm14_</p>
+</section>
+
+<script>
+
+/* Scroll suave */
+document.querySelectorAll("nav a").forEach(link=>{
+    link.addEventListener("click",function(e){
+        e.preventDefault();
+        const target=document.querySelector(this.getAttribute("href"));
+        const navHeight=document.querySelector("nav").offsetHeight;
+        window.scrollTo({
+            top:target.offsetTop-navHeight,
+            behavior:"smooth"
+        });
+    });
+});
+
+document.getElementById("btnProjetos").addEventListener("click",()=>{
+    const target=document.getElementById("projetos");
+    const navHeight=document.querySelector("nav").offsetHeight;
+    window.scrollTo({
+        top:target.offsetTop-navHeight,
+        behavior:"smooth"
+    });
+});
+
+/* ANIMAÇÃO CINEMATOGRÁFICA REAL */
+const cards=document.querySelectorAll(".project-card");
+
+cards.forEach(card=>{
+    const backBtn=card.querySelector(".back-btn");
+    let rect;
+
+    card.addEventListener("click",()=>{
+        if(card.classList.contains("expanded")) return;
+
+        rect=card.getBoundingClientRect();
+        document.body.style.overflow="hidden";
+
+        card.style.position="fixed";
+        card.style.top=rect.top+"px";
+        card.style.left=rect.left+"px";
+        card.style.width=rect.width+"px";
+        card.style.height=rect.height+"px";
+        card.style.zIndex="9999";
+        card.style.transition="all 0.7s cubic-bezier(.22,1,.36,1)";
+
+        card.offsetHeight;
+
+        card.style.top="5vh";
+        card.style.left="5vw";
+        card.style.width="90vw";
+        card.style.height="90vh";
+        card.style.borderRadius="20px";
+
+        setTimeout(()=>{
+            card.classList.add("expanded");
+            card.classList.add("active");
+            backBtn.style.opacity="1";
+            backBtn.style.pointerEvents="auto";
+        },600);
+    });
+
+    backBtn.addEventListener("click",(e)=>{
+        e.stopPropagation();
+
+        card.classList.remove("active");
+        card.classList.remove("expanded");
+
+        backBtn.style.opacity="0";
+        backBtn.style.pointerEvents="none";
+
+        card.style.top=rect.top+"px";
+        card.style.left=rect.left+"px";
+        card.style.width=rect.width+"px";
+        card.style.height=rect.height+"px";
+        card.style.borderRadius="10px";
+
+        setTimeout(()=>{
+            card.removeAttribute("style");
+            document.body.style.overflow="auto";
+        },600);
+    });
+});
+
+</script>
+
+</body>
+</html>
